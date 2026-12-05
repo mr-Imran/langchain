@@ -48,7 +48,6 @@ def _get_builtin_translator(vectorstore: VectorStore) -> Visitor:
     from langchain_community.query_constructors.elasticsearch import (
         ElasticsearchTranslator,
     )
-    from langchain_community.query_constructors.milvus import MilvusTranslator
     from langchain_community.query_constructors.mongodb_atlas import (
         MongoDBAtlasTranslator,
     )
@@ -99,6 +98,8 @@ def _get_builtin_translator(vectorstore: VectorStore) -> Visitor:
     from langchain_community.vectorstores import (
         Pinecone as CommunityPinecone,
     )
+
+    from langchain_classic.retrievers.self_query.milvus import MilvusTranslator
 
     builtin_translators: dict[type[VectorStore], type[Visitor]] = {
         AstraDB: AstraDBTranslator,
